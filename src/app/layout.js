@@ -7,6 +7,7 @@ import "./globals.css";
 import Navbar from "@/Component/Navbar/navbar";
 import IntroAnimation from "@/Component/IntroAnimation/IntroAnimation";
 import FloatingBackground from "@/Component/FloatingBackground/FloatingBackground";
+import VisitNotifier from "@/Component/VisitNotifier/VisitNotifier";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
           fontFamily: "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif",
         }}
       >
+         <VisitNotifier />
         {/* defaultTheme="light": prothom visit e Light.
             enableSystem: "system" option e device er setting follow kore.
             Choice localStorage e save hoy. */}

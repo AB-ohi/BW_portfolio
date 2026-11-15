@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Facebook,
   Github,
@@ -9,314 +9,353 @@ import {
   MapPin,
   Heart,
   ArrowUp,
+  X,
 } from "lucide-react";
-import { RxCross2 } from "react-icons/rx";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-scroll";
+import {
+  C,
+  raised,
+  pressed,
+  clayBg,
+  wellBg,
+  primaryBg,
+  spring,
+  fontFamily,
+} from "@/lib/clay";
+
+const quickLinks = [
+  { name: "Home", to: "home" },
+  { name: "About Me", to: "about" },
+  { name: "My Skills", to: "skill" },
+  { name: "Projects", to: "project" },
+];
+
+const services = [
+  "Web Development",
+  "UI/UX Design",
+  "Mobile App Development",
+  "API Integration",
+  "Consulting",
+];
+
+const socialLinks = [
+  { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/ab.ohi.14" },
+  { name: "GitHub", icon: Github, url: "https://github.com/AB-ohi" },
+  { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/ohi-khan/" },
+];
+
+// Duita modal er content ekhane, tai duplicate code lagbe na
+const legal = {
+  terms: {
+    title: "Terms of Service",
+    body: [
+      "All content on this portfolio website, including projects, designs, and code samples, is the intellectual property of the owner.",
+      "You may not copy, reproduce, or distribute any content without permission.",
+      "This website is intended for showcasing personal work and professional skills only.",
+    ],
+  },
+  privacy: {
+    title: "Privacy Policy",
+    body: [
+      "This portfolio website does not collect any personal data from visitors. Any information shared through contact forms (such as name or email) is used only for communication purposes and is not stored or shared with third parties.",
+      "This site may use basic analytics tools to understand visitor interactions and improve user experience.",
+    ],
+  },
+};
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-  const [isTerms, setIsTerms] = useState(false);
-  const [isPrivacyPolicy, setIsPrivacyPolicy] = useState(false);
-  const quickLinks = [
-    { name: "Home", to: "home" },
-    { name: "About Me", to: "about" },
-    { name: "My Skills", to: "skill" },
-    { name: "Projects", to: "project" },
-  ];
+  const [openModal, setOpenModal] = useState(null); // null | "terms" | "privacy"
+  const reduce = useReducedMotion();
 
-  const socialLinks = [
-    {
-      name: "Facebook",
-      icon: Facebook,
-      url: "https://www.facebook.com/ab.ohi.14",
-      color: "hover:bg-blue-600",
-    },
-    {
-      name: "GitHub",
-      icon: Github,
-      url: "https://github.com/AB-ohi",
-      color: "hover:bg-gray-700",
-    },
-    {
-      name: "LinkedIn",
-      icon: Linkedin,
-      url: "https://www.linkedin.com/in/ohi-khan/",
-      color: "hover:bg-blue-700",
-    },
-  ];
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Escape dile modal bondho
+  useEffect(() => {
+    if (!openModal) return;
+    const onKey = (e) => e.key === "Escape" && setOpenModal(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openModal]);
+
+  const pressBtn = (d = 5, b = 12) => ({
+    initial: { boxShadow: raised(d, b) },
+    whileHover: { y: -3 },
+    whileTap: { scale: 0.92, y: 0, boxShadow: pressed(d - 1, b - 2) },
+    transition: spring,
+  });
+
+  const heading = "text-lg font-bold mb-5";
 
   return (
-    <footer className="relative bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 text-white border-t border-purple-500/30 mt-5">
+    <footer
+      className="relative mt-20 rounded-t-[48px]"
+      style={{
+        background: clayBg,
+        boxShadow: `0px -12px 30px ${C.dark}, 0px -3px 10px ${C.light}`,
+        color: C.ink,
+        fontFamily,
+      }}
+    >
+      {/* ---------- Legal modal ---------- */}
       <AnimatePresence>
-        {isTerms ? (
-          <>
+        {openModal && (
+          <motion.div
+            key="modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpenModal(null)}
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 backdrop-blur-sm"
+            style={{ background: "rgba(45, 34, 80, 0.4)" }}
+          >
+            {/* Centering wrapper e kora, tai scale animation e position nosto hoy na */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 z-40"
-              onClick={() => setIsTerms(false)}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-1/2 bg-gradient-to-br from-purple-900 to-slate-900 p-8 rounded-lg shadow-2xl border border-purple-500/30"
+              role="dialog"
+              aria-modal="true"
+              aria-label={legal[openModal].title}
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-[32px] p-7 sm:p-9"
+              style={{ background: clayBg, boxShadow: raised(14, 32) }}
             >
-              <button
-                onClick={() => setIsTerms(false)}
-                className="absolute top-4 right-4 font-bold text-xl cursor-pointer border-purple-400 border-2 rounded-md p-1 hover:bg-purple-700 transition-colors"
+              <motion.button
+                type="button"
+                aria-label="Close"
+                onClick={() => setOpenModal(null)}
+                {...pressBtn(4, 8)}
+                className="absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+                style={{ background: clayBg, color: C.purple }}
               >
-                <RxCross2 />
-              </button>
+                <X className="w-5 h-5" />
+              </motion.button>
 
-              <h2 className="text-2xl font-bold mb-4 text-purple-300">
-                Terms of Service
+              <h2 className="text-2xl font-extrabold mb-5 pr-12" style={{ color: C.ink }}>
+                {legal[openModal].title}
               </h2>
 
-              <div className="space-y-4 text-gray-300 text-sm">
-                <p>
-                  All content on this portfolio website, including projects,
-                  designs, and code samples, is the intellectual property of the
-                  owner.
-                </p>
-
-                <p>
-                  You may not copy, reproduce, or distribute any content without
-                  permission.
-                </p>
-
-                <p>
-                  This website is intended for showcasing personal work and
-                  professional skills only.
-                </p>
-              </div>
-            </motion.div>
-          </>
-        ) : isPrivacyPolicy ? (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 z-40"
-              onClick={() => setIsPrivacyPolicy(false)}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-1/2 bg-gradient-to-br from-purple-900 to-slate-900 p-8 rounded-lg shadow-2xl border border-purple-500/30"
-            >
-              <button
-                onClick={() => setIsPrivacyPolicy(false)}
-                className="absolute top-4 right-4 font-bold text-xl cursor-pointer border-purple-400 border-2 rounded-md p-1 hover:bg-purple-700 transition-colors"
+              <div
+                className="space-y-4 text-[15px] leading-relaxed rounded-2xl p-5"
+                style={{
+                  color: C.ink,
+                  background: wellBg,
+                  boxShadow: pressed(4, 8),
+                }}
               >
-                <RxCross2 />
-              </button>
-
-              <h2 className="text-2xl font-bold mb-4 text-purple-300">
-                Privacy Policy
-              </h2>
-
-              <div className="space-y-4 text-gray-300 text-sm">
-                <p>
-                  This portfolio website does not collect any personal data from
-                  visitors. Any information shared through contact forms (such
-                  as name or email) is used only for communication purposes and
-                  is not stored or shared with third parties.
-                </p>
-
-                <p>
-                  This site may use basic analytics tools to understand visitor
-                  interactions and improve user experience.
-                </p>
+                {legal[openModal].body.map((p) => (
+                  <p key={p} style={{ opacity: 0.8 }}>
+                    {p}
+                  </p>
+                ))}
               </div>
             </motion.div>
-          </>
-        ) : null}
+          </motion.div>
+        )}
       </AnimatePresence>
-      <div></div>
-      {/* Scroll to Top Button */}
-      <button
-        onClick={scrollToTop}
-        className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 p-4 rounded-full shadow-2xl shadow-purple-500/50 transition-all duration-300 hover:scale-110 group"
-        aria-label="Scroll to top"
-      >
-        <ArrowUp className="w-6 h-6 group-hover:animate-bounce" />
-      </button>
 
-      <div className="max-w-7xl mx-auto px-8 py-16">
-        {/* Main Footer Content */}
+      {/* ---------- Scroll to top ---------- */}
+      <motion.button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        {...pressBtn(8, 16)}
+        className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full flex items-center justify-center text-white cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+        style={{ background: primaryBg }}
+      >
+        <ArrowUp className="w-6 h-6" />
+      </motion.button>
+
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-20 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* About Section */}
+          {/* About */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="https://i.ibb.co/JyLk2f0/logo.png"
-                alt="Logo"
-                className="w-16 h-16 object-contain"
-              />
-              <h3 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <div className="flex items-center gap-3">
+              <div
+                className="rounded-full p-1.5 shrink-0"
+                style={{ background: clayBg, boxShadow: raised(4, 10) }}
+              >
+                <img
+                  src="https://i.ibb.co/JyLk2f0/logo.png"
+                  alt="Logo"
+                  className="w-12 h-12 object-contain"
+                />
+              </div>
+              <h3 className="text-xl font-extrabold leading-tight" style={{ color: C.ink }}>
                 Abu Sime Khan Ohi
               </h3>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Full Stack Developer passionate about creating beautiful and
-              functional web applications. Let's build something amazing
-              together!
+            <p className="text-sm leading-relaxed" style={{ opacity: 0.72 }}>
+              Full Stack Developer passionate about creating beautiful and functional web
+              applications. Let&apos;s build something amazing together!
             </p>
-            {/* Social Links */}
             <div className="flex gap-3 pt-2">
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={index}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`p-2.5 bg-slate-800 ${social.color} rounded-lg transition-all duration-300 hover:scale-110 hover:-translate-y-1`}
-                    aria-label={social.name}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </a>
-                );
-              })}
+              {socialLinks.map(({ name, icon: Icon, url }) => (
+                <motion.a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  {...pressBtn(5, 12)}
+                  className="w-11 h-11 rounded-full flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+                  style={{ background: clayBg, color: C.purple }}
+                >
+                  <Icon className="w-5 h-5" />
+                </motion.a>
+              ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-purple-300 mb-4">
+          {/* Quick links */}
+          <div>
+            <h4 className={heading} style={{ color: C.ink }}>
               Quick Links
             </h4>
             <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a
-                    smooth={true}
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    smooth
                     duration={700}
-                    href={`#${link.to}`}
-                    className="text-gray-400 hover:text-purple-400 transition-colors duration-300 flex items-center gap-2 group"
+                    offset={-100}
+                    className="inline-block cursor-pointer"
                   >
-                    <span className="w-0 h-0.5 bg-purple-400 group-hover:w-4 transition-all duration-300"></span>
-                    {link.name}
-                  </a>
+                    <motion.span
+                      whileHover={{ x: 5 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={spring}
+                      className="flex items-center gap-3 text-[15px] font-medium"
+                      style={{ color: C.purple }}
+                    >
+                      <span
+                        className="w-2.5 h-2.5 rounded-full"
+                        style={{ background: wellBg, boxShadow: pressed(1, 2) }}
+                      />
+                      {link.name}
+                    </motion.span>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-purple-300 mb-4">
+          {/* Services: shudhu list, click kora jay na */}
+          <div>
+            <h4 className={heading} style={{ color: C.ink }}>
               Services
             </h4>
-            <ul className="space-y-3 text-gray-400 text-sm">
-              <li className="flex items-center gap-2 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
-                <span className="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
-                Web Development
-              </li>
-              <li className="flex items-center gap-2 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
-                <span className="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
-                UI/UX Design
-              </li>
-              <li className="flex items-center gap-2 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
-                <span className="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
-                Mobile App Development
-              </li>
-              <li className="flex items-center gap-2 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
-                <span className="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
-                API Integration
-              </li>
-              <li className="flex items-center gap-2 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
-                <span className="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
-                Consulting
-              </li>
+            <ul className="space-y-3 text-[15px]" style={{ opacity: 0.8 }}>
+              {services.map((s) => (
+                <li key={s} className="flex items-center gap-3">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ background: primaryBg }}
+                  />
+                  {s}
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-purple-300 mb-4">
+          {/* Contact */}
+          <div>
+            <h4 className={heading} style={{ color: C.ink }}>
               Get In Touch
             </h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-gray-400 text-sm group">
-                <MapPin className="w-5 h-5 text-purple-400 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <span className="group-hover:text-purple-300 transition-colors duration-300">
-                  Dhaka, Bangladesh
-                </span>
-              </li>
-              <li className="flex items-start gap-3 text-gray-400 text-sm group">
-                <Mail className="w-5 h-5 text-purple-400 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <a
-                  href="mailto:your@email.com"
-                  className="group-hover:text-purple-300 transition-colors duration-300 break-all"
-                >
-                  ohikha63907@email.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-gray-400 text-sm group">
-                <Phone className="w-5 h-5 text-purple-400 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <a
-                  href="tel:+8801234567890"
-                  className="group-hover:text-purple-300 transition-colors duration-300"
-                >
-                  +880 185 524 0429
-                </a>
-              </li>
+            <ul className="space-y-4 text-[15px]">
+              {[
+                { icon: MapPin, text: "Dhaka, Bangladesh" },
+                {
+                  icon: Mail,
+                  text: "ohikha63907@email.com",
+                  href: "mailto:ohikha63907@email.com",
+                  breakAll: true,
+                },
+                { icon: Phone, text: "+880 185 524 0429", href: "tel:+8801855240429" },
+              ].map(({ icon: Icon, text, href, breakAll }) => (
+                <li key={text} className="flex items-center gap-3">
+                  <span
+                    className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                    style={{ background: wellBg, boxShadow: pressed(3, 6), color: C.purple }}
+                  >
+                    <Icon className="w-[18px] h-[18px]" />
+                  </span>
+                  {href ? (
+                    <a
+                      href={href}
+                      className={`font-medium ${breakAll ? "break-all" : ""}`}
+                      style={{ color: C.ink, opacity: 0.85 }}
+                    >
+                      {text}
+                    </a>
+                  ) : (
+                    <span className="font-medium" style={{ opacity: 0.85 }}>
+                      {text}
+                    </span>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent mb-8"></div>
+        {/* Divider: pressed groove */}
+        <div
+          className="h-1.5 rounded-full mb-8"
+          style={{ background: wellBg, boxShadow: pressed(2, 4) }}
+        />
 
-        {/* Bottom Footer */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p className="flex items-center gap-1.5">
-            © {new Date().getFullYear()}
-            <span className="text-purple-400 font-semibold">
+        {/* Bottom bar */}
+        <div
+          className="flex flex-col md:flex-row justify-between items-center gap-5 text-sm"
+          style={{ color: C.ink }}
+        >
+          <p style={{ opacity: 0.75 }}>
+            © {new Date().getFullYear()}{" "}
+            <span className="font-bold" style={{ color: C.purple }}>
               Abu Sime Khan Ohi
             </span>
             . All rights reserved.
           </p>
 
-          <p className="flex items-center gap-1.5">
+          <p className="flex items-center gap-1.5" style={{ opacity: 0.75 }}>
             Made with
-            <Heart className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" />
+            <motion.span
+              animate={reduce ? undefined : { scale: [1, 1.2, 1] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex"
+            >
+              <Heart className="w-4 h-4" style={{ color: C.purple, fill: C.purple }} />
+            </motion.span>
             by
-            <span className="text-purple-400 font-semibold">
+            <span className="font-bold" style={{ color: C.purple }}>
               Abu Sime Khan Ohi
             </span>
           </p>
 
-          <div className="flex gap-6">
-            <p
-              href=""
-              className="hover:text-purple-400 transition-colors duration-300 cursor-pointer"
-              onClick={() => setIsPrivacyPolicy((v) => !v)}
-            >
-              Privacy Policy
-            </p>
-            <p
-              href=""
-              className="hover:text-purple-400 transition-colors duration-300 cursor-pointer"
-              onClick={() => setIsTerms((v) => !v)}
-            >
-              Terms of Service
-            </p>
+          <div className="flex gap-3">
+            {[
+              { label: "Privacy Policy", key: "privacy" },
+              { label: "Terms of Service", key: "terms" },
+            ].map(({ label, key }) => (
+              <motion.button
+                key={key}
+                type="button"
+                onClick={() => setOpenModal(key)}
+                {...pressBtn(4, 8)}
+                className="rounded-full px-4 py-2 font-semibold cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+                style={{ background: clayBg, color: C.purple }}
+              >
+                {label}
+              </motion.button>
+            ))}
           </div>
         </div>
       </div>
-
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl -z-10"></div>
     </footer>
   );
 };

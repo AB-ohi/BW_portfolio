@@ -1,12 +1,18 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Home, User, Wrench, ShieldCheck, Briefcase, Building2  } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Home, User, Wrench, ShieldCheck, Briefcase, Building2, X, Menu } from "lucide-react";
 import { Link } from "react-scroll";
-
-const Navbar = () => {
-  const [activeItem, setActiveItem] = useState("Home");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+import {
+  C,
+  raised,
+  pressed,
+  clayBg,
+  wellBg,
+  spring,
+  fontFamily,
+} from "@/lib/clay";
+import ThemeToggle from "@/Component/ThemeToggle/ThemeToggle";
 
 const navItems = [
   { name: "Home", icon: Home, to: "home" },
@@ -16,13 +22,28 @@ const navItems = [
   { name: "Certificate", icon: ShieldCheck, to: "certificate" },
   { name: "My Project", icon: Briefcase, to: "project" },
 ];
+
+const Navbar = () => {
+  const [activeItem, setActiveItem] = useState("Home");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Menu khola obosthay Esc dile bondho. Body scroll lock kori na, overlay er touch-none
+  // diye pichoner page scroll thamano hoy (lock thakle phone e menu click e scroll atke jeto)
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
 
   const handleNavClick = (itemName) => {
     setActiveItem(itemName);
@@ -31,206 +52,239 @@ const navItems = [
 
   return (
     <>
-      <nav 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled 
-            ? "bg-gradient-to-r from-slate-900 via-purple-900/98 to-slate-900 backdrop-blur-xl shadow-2xl shadow-purple-500/30" 
-            : "bg-gradient-to-r from-slate-900 via-purple-900/95 to-slate-900 backdrop-blur-lg"
-        } border-b border-purple-500/30`}
+      {/* ---------- Floating clay pill navbar ---------- */}
+      <motion.nav
+        initial={reduceMotion ? false : { y: -120, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.1 }}
+        className="fixed top-3 sm:top-4 inset-x-0 mx-auto z-50 w-[calc(100%-1.5rem)] max-w-6xl"
+        style={{ fontFamily }}
       >
-        <div className="w-11/12 max-w-7xl mx-auto">
-          <div className="flex justify-between items-center h-20 md:h-20">
-            {/* Logo */}
-            <div className="group cursor-pointer z-50">
-              <div className="relative">
-                <img
-                  className="w-16 h-16 md:w-20 md:h-20 object-contain transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 drop-shadow-2xl"
-                  src="https://i.ibb.co/JyLk2f0/logo.png"
-                  alt="Logo"
-                />
-                <div className="absolute inset-0 bg-purple-500/30 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
-              </div>
-            </div>
+        <motion.div
+          animate={{
+            boxShadow: scrolled ? raised(10, 26) : raised(7, 18),
+            paddingTop: scrolled ? 8 : 12,
+            paddingBottom: scrolled ? 8 : 12,
+          }}
+          transition={{ duration: 0.35 }}
+          className="flex items-center justify-between gap-2 rounded-full px-4 sm:px-6"
+          style={{ background: clayBg }}
+        >
+          {/* Logo: raised round button */}
+          <motion.div
+            whileHover={{ y: -2 }}
+            whileTap={{ boxShadow: pressed(3, 6), scale: 0.95 }}
+            initial={{ boxShadow: raised(4, 10) }}
+            transition={spring}
+            className="cursor-pointer rounded-full p-1.5 shrink-0"
+            style={{ background: clayBg }}
+          >
+            <Link to="home" smooth duration={700} offset={-100} onClick={() => handleNavClick("Home")}>
+              <img
+                className="w-10 h-10 md:w-12 md:h-12 object-contain"
+                src="https://i.ibb.co/JyLk2f0/logo.png"
+                alt="Logo"
+              />
+            </Link>
+          </motion.div>
 
-            {/* Desktop Navigation */}
-            <ul className="hidden lg:flex gap-8 list-none">
-              {navItems.map((item, index) => {
-                const Icon = item.icon;
-                const isActive = activeItem === item.name;
+          {/* ---------- Desktop navigation ---------- */}
+          <ul className="hidden xl:flex items-center gap-1 list-none">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeItem === item.name;
 
-                return (
-                  <li  key={index} className="relative group cursor-pointer">
-                    <Link to={item.to}
-                  smooth={true}
-                  duration={700}
-                  offset={-80}
-                  onSetActive={() => setActiveItem(item.name)}
-                  spy={true}
-                      onClick={() => handleNavClick(item.name)}
-                      className="relative h-12 w-28 flex items-center justify-center overflow-hidden"
+              return (
+                <li key={item.name} className="relative">
+                  <Link
+                    to={item.to}
+                    smooth
+                    spy
+                    duration={700}
+                    offset={-100}
+                    onSetActive={() => setActiveItem(item.name)}
+                    onClick={() => handleNavClick(item.name)}
+                    className="relative block cursor-pointer"
+                  >
+                    <motion.div
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.94 }}
+                      transition={spring}
+                      className="relative flex items-center gap-2 rounded-full px-3.5 py-2.5"
                     >
+                      {/* Active: pressed-in pill, tab-er majhe slide kore */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pressed-pill"
+                          transition={spring}
+                          className="absolute inset-0 rounded-full"
+                          style={{ background: wellBg, boxShadow: pressed(4, 8) }}
+                        />
+                      )}
+
+                      <Icon
+                        className="relative w-[18px] h-[18px] transition-colors duration-300"
+                        style={{ color: isActive ? C.purple : C.darker }}
+                      />
                       <span
-                        className={`absolute text-base font-semibold transition-all duration-500 ease-out text-purple-300
-                          ${isActive ? "translate-y-[-150%] opacity-0" : "translate-y-0 opacity-100"}
-                          group-hover:translate-y-[-150%] group-hover:opacity-0`}
+                        className="relative text-sm font-semibold tracking-tight transition-colors duration-300"
+                        style={{ color: isActive ? C.purple : C.ink }}
                       >
                         {item.name}
                       </span>
+                    </motion.div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-                      <div
-                        className={`absolute transition-all duration-500 ease-out
-                          ${isActive ? "translate-y-0 opacity-100" : "translate-y-[150%] opacity-0"}
-                          group-hover:translate-y-0 group-hover:opacity-100`}
-                      >
-                        <Icon className={`w-7 h-7 ${isActive ? "text-cyan-400" : "text-blue-400"}`} />
-                      </div>
-
-                      <div 
-                        className={`absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg 
-                          transition-opacity duration-300 -z-10
-                          ${isActive ? "opacity-20" : "opacity-0"}
-                          group-hover:opacity-20`}
-                      ></div>
-
-                      {isActive && (
-                        <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-cyan-400 rounded-full animate-pulse shadow-lg shadow-cyan-400/50"></div>
-                      )}
-                    </Link>
-
-                    <div 
-                      className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-purple-500 to-cyan-500 
-                        transition-all duration-500 ease-out
-                        ${isActive ? "w-full" : "w-0"}
-                        group-hover:w-full`}
-                    ></div>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Hamburger Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden relative w-12 h-12 flex items-center justify-center rounded-lg bg-purple-600/20 border border-purple-500/30 hover:bg-purple-600/30 transition-all duration-300 group z-50"
-            >
-              <div className="relative w-6 h-6">
-                <span
-                  className={`absolute left-0 h-0.5 w-6 bg-purple-300 transition-all duration-300 ease-out ${
-                    isMenuOpen ? "top-3 rotate-45" : "top-1 rotate-0"
-                  }`}
-                ></span>
-                <span
-                  className={`absolute left-0 top-3 h-0.5 w-6 bg-purple-300 transition-all duration-300 ease-out ${
-                    isMenuOpen ? "opacity-0 translate-x-4" : "opacity-100 translate-x-0"
-                  }`}
-                ></span>
-                <span
-                  className={`absolute left-0 h-0.5 w-6 bg-purple-300 transition-all duration-300 ease-out ${
-                    isMenuOpen ? "top-3 -rotate-45" : "top-5 rotate-0"
-                  }`}
-                ></span>
-              </div>
-              
-              <div className="absolute inset-0 bg-purple-500/30 blur-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-            </button>
+          {/* Theme toggle: desktop e navbar e, mobile e drawer er bhitore */}
+          <div className="hidden xl:block shrink-0">
+            <ThemeToggle />
           </div>
 
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-50"></div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden transition-all duration-500 ${
-          isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-        onClick={() => setIsMenuOpen(false)}
-      ></div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`fixed top-0 right-0 h-full w-72 sm:w-80 bg-gradient-to-b from-slate-900 via-purple-900/98 to-slate-900 backdrop-blur-xl border-l border-purple-500/30 shadow-2xl shadow-purple-500/50 z-40 lg:hidden transition-all duration-500 ease-out ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        {/* Mobile Menu Header */}
-        <div className="p-6 border-b border-purple-500/20">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-            Navigation
-          </h2>
-          <p className="text-sm text-purple-300/70 mt-1">Choose your destination</p>
-        </div>
-
-        {/* Mobile Menu Items */}
-        <ul className="flex flex-col gap-2 p-4 mt-4">
-          {navItems.map((item, index) => {
-            const Icon = item.icon;
-            const isActive = activeItem === item.name;
-
-            return (
-              <li
-                key={index}
-                className={`transform transition-all duration-500 ${
-                  isMenuOpen 
-                    ? "translate-x-0 opacity-100" 
-                    : "translate-x-full opacity-0"
-                }`}
-                style={{ transitionDelay: `${index * 75}ms` }}
+          {/* ---------- Hamburger: realistic press button ---------- */}
+          <motion.button
+            type="button"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((v) => !v)}
+            initial={{ boxShadow: raised(5, 12) }}
+            animate={{ boxShadow: isMenuOpen ? pressed(4, 8) : raised(5, 12) }}
+            whileTap={{ scale: 0.92, boxShadow: pressed(5, 10) }}
+            whileHover={{ y: -1 }}
+            transition={spring}
+            className="xl:hidden w-11 h-11 rounded-full flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+            style={{ background: clayBg, color: C.purple }}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isMenuOpen ? "close" : "open"}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className="flex"
               >
-                <Link to={item.to}
-                  smooth={true}
-                  duration={700}
-                  offset={-80}
-                  onClick={() => handleNavClick(item.name)}
-                  className={`w-full group relative overflow-hidden rounded-xl transition-all duration-300 ${
-                    isActive 
-                      ? "bg-gradient-to-r from-purple-600/40 to-blue-600/40 border-2 border-cyan-400/50" 
-                      : "bg-slate-800/30 border border-purple-500/20 hover:border-purple-400/40"
-                  }`}
-                >
-                  <div className="flex items-center gap-4 p-4 relative z-10">
-                    <div className={`flex items-center justify-center w-12 h-12 rounded-lg transition-all duration-300 ${
-                      isActive 
-                        ? "bg-cyan-400/20 scale-110" 
-                        : "bg-purple-600/20 group-hover:bg-purple-600/30 group-hover:scale-105"
-                    }`}>
-                      <Icon className={`w-6 h-6 transition-all duration-300 ${
-                        isActive 
-                          ? "text-cyan-400" 
-                          : "text-purple-300 group-hover:text-blue-400"
-                      }`} />
-                    </div>
-                    
-                    <span className={`text-lg font-semibold transition-colors duration-300 ${
-                      isActive 
-                        ? "text-cyan-300" 
-                        : "text-purple-200 group-hover:text-white"
-                    }`}>
-                      {item.name}
-                    </span>
+                {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
+        </motion.div>
+      </motion.nav>
 
-                    {isActive && (
-                      <div className="ml-auto">
-                        <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse shadow-lg shadow-cyan-400/50"></div>
-                      </div>
-                    )}
-                  </div>
+      {/* ---------- Mobile menu ---------- */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <>
+            {/* Overlay */}
+            <motion.div
+              key="overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setIsMenuOpen(false)}
+              className="fixed inset-0 z-40 xl:hidden backdrop-blur-sm touch-none overscroll-contain"
+              style={{ background: "rgba(20, 14, 45, 0.45)" }}
+            />
 
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+            {/* Drawer */}
+            <motion.aside
+              key="drawer"
+              initial={{ x: "105%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "105%" }}
+              transition={{ type: "spring", stiffness: 260, damping: 30 }}
+              className="fixed top-3 bottom-3 right-3 z-40 xl:hidden w-72 sm:w-80 max-w-[calc(100vw-1.5rem)] overscroll-contain rounded-[32px] pt-24 px-4 pb-5 flex flex-col overflow-y-auto"
+              style={{
+                background: clayBg,
+                boxShadow: raised(12, 30),
+                fontFamily,
+              }}
+            >
+              <div className="px-3 mb-5">
+                <h2 className="text-2xl font-extrabold tracking-tight" style={{ color: C.ink }}>
+                  Navigation
+                </h2>
+                <p className="text-sm mt-1" style={{ color: C.darker }}>
+                  Kothay jete chao?
+                </p>
+              </div>
 
-        {/* Mobile Menu Footer */}
-        <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-purple-500/20">
-          <div className="flex items-center justify-center gap-2 text-purple-300/70">
-            <div className="w-8 h-0.5 bg-gradient-to-r from-transparent to-purple-500/50"></div>
-            <span className="text-sm">Swipe to explore</span>
-            <div className="w-8 h-0.5 bg-gradient-to-l from-transparent to-purple-500/50"></div>
-          </div>
-        </div>
-      </div>
+              <ul className="flex flex-col gap-3">
+                {navItems.map((item, index) => {
+                  const Icon = item.icon;
+                  const isActive = activeItem === item.name;
+
+                  return (
+                    <motion.li
+                      key={item.name}
+                      initial={{ opacity: 0, x: 40 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.12 + index * 0.06, ...spring }}
+                    >
+                      <Link
+                        to={item.to}
+                        smooth
+                        duration={700}
+                        offset={-100}
+                        onClick={() => handleNavClick(item.name)}
+                        className="block cursor-pointer"
+                      >
+                        <motion.div
+                          initial={false}
+                          animate={{ boxShadow: isActive ? pressed(4, 8) : raised(5, 12) }}
+                          whileTap={{ scale: 0.97, boxShadow: pressed(5, 10) }}
+                          transition={spring}
+                          className="flex items-center gap-4 rounded-2xl p-3"
+                          style={{ background: isActive ? wellBg : clayBg }}
+                        >
+                          <div
+                            className="w-11 h-11 rounded-xl flex items-center justify-center"
+                            style={{
+                              background: isActive
+                                ? "linear-gradient(145deg, var(--c-primary-1), var(--c-primary-2))"
+                                : C.base,
+                              boxShadow: isActive ? "none" : raised(3, 6),
+                            }}
+                          >
+                            <Icon
+                              className="w-5 h-5"
+                              style={{ color: isActive ? C.onPrimary : C.purple }}
+                            />
+                          </div>
+
+                          <span
+                            className="text-base font-semibold"
+                            style={{ color: isActive ? C.purple : C.ink }}
+                          >
+                            {item.name}
+                          </span>
+                        </motion.div>
+                      </Link>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              {/* Theme: Light / System / Dark (labelled) */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.12 + navItems.length * 0.06, ...spring }}
+                className="mt-auto pt-6"
+              >
+                <p className="px-3 mb-2 text-sm font-semibold" style={{ color: C.darker }}>
+                  Theme
+                </p>
+                <ThemeToggle showLabels />
+              </motion.div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 };

@@ -1,93 +1,189 @@
-import React from 'react'
-import { Facebook, Github, Linkedin, Mail } from 'lucide-react'
-import profileImage from '../../../public/profile_img/profilePicture.png'
+"use client";
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Facebook, Github, Linkedin } from "lucide-react";
+import { Link } from "react-scroll";
+import {
+  C,
+  raised,
+  pressed,
+  clayBg,
+  wellBg,
+  primaryBg,
+  spring,
+  fontFamily,
+} from "@/lib/clay.js"; 
+
+const socials = [
+  { label: "Facebook", href: "https://www.facebook.com/ab.ohi.14", icon: Facebook },
+  { label: "GitHub", href: "https://github.com/AB-ohi", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ohi-khan/", icon: Linkedin },
+];
+
+const nameWords = ["Abu", "Sime", "Khan", "Ohi"];
 
 const Header = () => {
+  const reduce = useReducedMotion();
+
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduce ? 0 : 0.09, delayChildren: 0.35 } },
+  };
+  const rise = {
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 24 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 120, damping: 20 } },
+  };
+  const wordRise = {
+    hidden: reduce ? { y: 0 } : { y: "110%" },
+    show: { y: 0, transition: { type: "spring", stiffness: 140, damping: 20 } },
+  };
+
   return (
-    <header className="min-h-screen flex items-center justify-center  px-8">
-      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        
-        {/* Left Side - Image with Icons */}
+    <header
+      className="min-h-screen flex items-center justify-center px-6 sm:px-8 pt-10 pb-16"
+      style={{ fontFamily }}
+    >
+      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-12 items-center">
+       
         <div className="flex justify-center">
-          <div className="relative group">
-            {/* Profile Image */}
-            <div className="relative overflow-hidden">
-              <div className="w-80 h-80 rounded-2xl overflow-hidden border-4 border-purple-500 shadow-2xl shadow-purple-500/50">
-                <img 
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 0.9, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 90, damping: 16, delay: 0.2 }}
+            className="relative mb-10"
+          >
+            {/* Outer raised card */}
+            <motion.div
+              whileHover={{ y: -6 }}
+              transition={spring}
+              className="rounded-[40px] p-4"
+              style={{ background: clayBg, boxShadow: raised(14, 32) }}
+            >
+              {/* Inner pressed-in well */}
+              <div
+                className="rounded-[30px] p-2.5"
+                style={{ background: wellBg, boxShadow: pressed(6, 12) }}
+              >
+                <img
+                  className="w-64 h-64 sm:w-80 sm:h-80 rounded-[22px] object-cover"
                   src="/profile_img/profilePicture.png"
-                  alt="Profile" 
+                  alt="Abu Sime Khan Ohi"
                 />
               </div>
-              
-              {/* Running Border Animation */}
-              {/* <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="absolute inset-0 rounded-2xl border-4 border-transparent border-t-cyan-400 border-r-pink-400 animate-spin"></div>
-              </div> */}
-            </div>
+            </motion.div>
 
-            {/* Social Icons - Slide up from bottom on hover */}
-            <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 translate-y-full md:opacity-20 opacity-100 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">
-              <div className="bg-slate-800/90 backdrop-blur-sm rounded-full px-6 py-3 flex gap-4 shadow-2xl border border-purple-500/50">
-                <a 
-                  href="https://www.facebook.com/ab.ohi.14" 
-                  target="_blank" 
+            {/* Social buttons: always visible, raised clay */}
+            <div
+              className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-3 rounded-full px-4 py-3"
+              style={{ background: clayBg, boxShadow: raised(8, 18) }}
+            >
+              {socials.map(({ label, href, icon: Icon }) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-blue-600 hover:bg-blue-700 p-3 rounded-full transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-lg"
+                  aria-label={label}
+                  initial={{ boxShadow: raised(4, 10) }}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.9, y: 0, boxShadow: pressed(3, 6) }}
+                  transition={spring}
+                  className="w-11 h-11 rounded-full flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+                  style={{ background: clayBg, color: C.purple }}
                 >
-                  <Facebook className="w-5 h-5 text-white" />
-                </a>
-                <a 
-                  href="https://github.com/AB-ohi" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-gray-700 hover:bg-gray-900 p-3 rounded-full transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-lg"
-                >
-                  <Github className="w-5 h-5 text-white" />
-                </a>
-                <a 
-                  href="https://www.linkedin.com/in/ohi-khan/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-blue-700 hover:bg-blue-800 p-3 rounded-full transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-lg"
-                >
-                  <Linkedin className="w-5 h-5 text-white" />
-                </a>
-              </div>
+                  <Icon className="w-5 h-5" />
+                </motion.a>
+              ))}
             </div>
-
-            {/* Glow Effect */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-pink-500 rounded-2xl blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-300 -z-10"></div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Right Side - Text Content */}
-        <div className="text-white space-y-6 mt-10 md:mt-0">
-          <div className="space-y-2">
-            <p className="text-purple-400 text-lg font-medium">Hello, I'm</p>
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Abu Sime Khan Ohi
+        {/* ---------- Right: text ---------- */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="space-y-7 text-center md:text-left"
+        >
+          <div className="space-y-3">
+            <motion.p variants={rise} className="text-lg font-medium" style={{ color: C.darker }}>
+              Hello, I&apos;m
+            </motion.p>
+
+            {/* Name: word-by-word reveal */}
+            <h1
+              className="text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] flex flex-wrap justify-center md:justify-start gap-x-4"
+              style={{ color: C.ink }}
+            >
+              {nameWords.map((w) => (
+                <span key={w} className="overflow-hidden inline-block pb-1">
+                  <motion.span variants={wordRise} className="inline-block">
+                    {w}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
-            <h2 className="text-3xl font-semibold text-gray-300">
-              Full Stack Developer
-            </h2>
+
+            {/* Role: pressed-in tag */}
+            <motion.div variants={rise} className="pt-1">
+              <span
+                className="inline-block rounded-full px-5 py-2 text-lg sm:text-xl font-bold"
+                style={{ color: C.purple, background: wellBg, boxShadow: pressed(4, 8) }}
+              >
+                Full Stack Developer
+              </span>
+            </motion.div>
           </div>
 
-          <p className="text-gray-400 text-lg leading-relaxed">
-            I'm a passionate developer specializing in creating beautiful and functional web applications. 
-            With expertise in modern technologies, I transform ideas into seamless digital experiences 
-            that users love.
-          </p>
-          <p className="text-gray-400 text-lg leading-relaxed">
-            I focus on building responsive, accessible, and performant applications using the latest 
-            frameworks and best practices. Let's collaborate and bring your vision to life!
-          </p>
+          <motion.p
+            variants={rise}
+            className="text-lg leading-relaxed max-w-xl mx-auto md:mx-0"
+            style={{ color: C.ink, opacity: 0.75 }}
+          >
+            I&apos;m a passionate developer specializing in creating beautiful and functional web
+            applications. With expertise in modern technologies, I transform ideas into seamless
+            digital experiences that users love.
+          </motion.p>
+          <motion.p
+            variants={rise}
+            className="text-lg leading-relaxed max-w-xl mx-auto md:mx-0"
+            style={{ color: C.ink, opacity: 0.75 }}
+          >
+            I focus on building responsive, accessible, and performant applications using the latest
+            frameworks and best practices. Let&apos;s collaborate and bring your vision to life!
+          </motion.p>
 
-        </div>
-
+          {/* Buttons: realistic press */}
+          <motion.div variants={rise} className="flex flex-wrap gap-4 justify-center md:justify-start pt-2">
+            <Link to="project" smooth duration={700} offset={-100} className="cursor-pointer">
+              <motion.div
+                initial={{ boxShadow: raised(7, 16) }}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.96, y: 0, boxShadow: pressed(5, 10) }}
+                transition={spring}
+                className="rounded-full px-8 py-3.5 font-bold text-white"
+                style={{ background: primaryBg }}
+              >
+                View Projects
+              </motion.div>
+            </Link>
+            <Link to="about" smooth duration={700} offset={-100} className="cursor-pointer">
+              <motion.div
+                initial={{ boxShadow: raised(7, 16) }}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.96, y: 0, boxShadow: pressed(5, 10) }}
+                transition={spring}
+                className="rounded-full px-8 py-3.5 font-bold"
+                style={{ background: clayBg, color: C.purple }}
+              >
+                About Me
+              </motion.div>
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

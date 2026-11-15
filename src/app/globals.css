@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 body {
-  background-color: rgb(19, 0, 32);
+
   color: white;
   scroll-behavior: smooth;
 }
@@ -88,4 +88,63 @@ body:active::-webkit-scrollbar-thumb {
 
 .animate-glow {
   animation: glow 2s ease-in-out infinite;
+}
+
+
+/* ===== Soft Clay theme: globals.css er sheshe paste kor ===== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --c-base: #ede9f7;
+  --c-lavender: #b8a9e8;
+  --c-purple: #7c5cbf;
+  --c-ink: #2d2250;
+  --c-light: #ffffff; /* shadow highlight */
+  --c-dark: #c9bfe6; /* shadow dark */
+  --c-darker: #a89bd1;
+  --c-on-primary: #ffffff;
+
+  --c-clay-1: #f5f2ff;
+  --c-clay-2: #e6e0f5;
+  --c-well-1: #e2dbf3;
+  --c-well-2: #f1edfa;
+  --c-primary-1: #b8a9e8;
+  --c-primary-2: #7c5cbf;
+
+  /* floating bg blob color */
+  --c-blob-1: #b8a9e8;
+  --c-blob-2: #7c5cbf;
+  --c-blob-3: #d9cffa;
+  --c-blob-hi: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-base: #19152b;
+  --c-lavender: #8f7fd0;
+  --c-purple: #b7a2f7;
+  --c-ink: #eeeafb;
+  --c-light: #2c2549; /* shadow highlight (halka uchu) */
+  --c-dark: #0c0918; /* shadow dark (gabhir) */
+  --c-darker: #8a7db8;
+  --c-on-primary: #ffffff;
+
+  --c-clay-1: #272143;
+  --c-clay-2: #1e1936;
+  --c-well-1: #151129;
+  --c-well-2: #221c3d;
+  --c-primary-1: #8e7ad6;
+  --c-primary-2: #6a4bc4;
+
+  --c-blob-1: #6f5ec0;
+  --c-blob-2: #5a3fb0;
+  --c-blob-3: #3a2f78;
+  --c-blob-hi: #4a3d94;
+}
+
+body {
+  background: var(--c-base);
+  color: var(--c-ink);
+  transition: background-color 0.4s ease, color 0.4s ease;
 }

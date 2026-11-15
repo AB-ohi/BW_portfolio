@@ -1,174 +1,199 @@
-'use client';
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, Eye } from 'lucide-react';
-import Link from 'next/link';
+"use client";
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Download, Eye } from "lucide-react";
+import {
+  C,
+  raised,
+  pressed,
+  clayBg,
+  wellBg,
+  primaryBg,
+  spring,
+  fontFamily,
+} from "@/lib/clay";
+
+const RESUME = "/resume/ohi_web_developer.pdf";
+
+const skills = ["React", "Node.js", "JavaScript", "MongoDB", "Tailwind CSS", "Firebase", "Next.js"];
+
+const stats = [
+  { value: "3+", label: "Years Experience" },
+  { value: "50+", label: "Projects Done" },
+  { value: "30+", label: "Happy Clients" },
+];
 
 const About = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const sectionRef = useRef(null);
+  const reduce = useReducedMotion();
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  // Scroll e dukhane ashe, upore gele abar ready hoy (ager moto replay)
+  const slide = (from) => ({
+    initial: reduce ? false : { opacity: 0, x: from },
+    whileInView: { opacity: 1, x: 0 },
+    viewport: { once: false, amount: 0.3 },
+    transition: { type: "spring", stiffness: 70, damping: 18 },
+  });
 
-  useEffect(() => {
-    if (!isMounted) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Page niche gele asbe, upore gele chole jabe
-        setIsVisible(entry.isIntersecting);
-      },
-      {
-        threshold: 0.3, // 30% visible hole animation trigger hobe
-      }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, [isMounted]);
-
-  const handleDownloadResume = () => {
-    // Resume download logic here
-    console.log('Downloading resume...');
-    // Example: window.open('/path-to-your-resume.pdf', '_blank');
-  };
-
-  const handleViewResume = () => {
-    // Resume view logic here
-    console.log('Viewing resume...');
-    // Example: window.open('/path-to-your-resume.pdf', '_blank');
-  };
+  const floatLoop = (dist, duration) =>
+    reduce
+      ? {}
+      : {
+          animate: { y: [0, -dist, 0] },
+          transition: { duration, repeat: Infinity, ease: "easeInOut" },
+        };
 
   return (
-    <section 
-      ref={sectionRef}
-      className="min-h-screen flex items-center justify-center py-20 px-8 overflow-hidden"
+    <section
+      className="min-h-screen flex items-center justify-center py-24 px-6 sm:px-8 overflow-hidden"
+      style={{ fontFamily }}
     >
-      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center overflow-hidden">
-        
-        {/* Left Side - Developer Image with Scroll Animation */}
-        <div 
-          className={`
-            flex justify-center transition-all duration-1000 ease-out
-            ${isMounted && isVisible ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}
-          `}
-        >
-          <div className="relative group">
-            {/* Main Image Container */}
-            <div className="relative">
-              <div className="w-96 h-96 rounded-3xl overflow-hidden border-4 border-purple-500/50 shadow-2xl shadow-purple-500/30">
-                <img 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                  src="https://i.ibb.co/pJLKq5X/back-Ground-2.png" 
-                  alt="Developer" 
+      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        {/* ---------- Left: image in clay frame ---------- */}
+        <motion.div {...slide(-80)} className="flex justify-center">
+          <div className="relative">
+            <motion.div
+              whileHover={{ y: -6 }}
+              transition={spring}
+              className="rounded-[44px] p-4"
+              style={{ background: clayBg, boxShadow: raised(14, 32) }}
+            >
+              <div
+                className="rounded-[34px] p-2.5"
+                style={{ background: wellBg, boxShadow: pressed(6, 12) }}
+              >
+                <img
+                  className="w-72 h-72 sm:w-96 sm:h-96 rounded-[26px] object-cover"
+                  src="https://i.ibb.co/pJLKq5X/back-Ground-2.png"
+                  alt="Developer"
                 />
               </div>
-              
-              {/* Floating Animation Border */}
-              <div className="absolute -inset-2 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-500 animate-pulse -z-10"></div>
-              
-              {/* Corner Accent */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-2xl opacity-80 group-hover:rotate-12 transition-transform duration-500"></div>
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-pink-500 to-purple-700 rounded-full opacity-60 group-hover:-rotate-12 transition-transform duration-500"></div>
-            </div>
-          </div>
-        </div>
+            </motion.div>
 
-        {/* Right Side - Content with Scroll Animation */}
-        <div 
-          className={`
-            space-y-6 transition-all duration-1000 delay-300 ease-out
-            ${isMounted && isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}
-          `}
-        >
-          {/* Section Title */}
-          <div className="space-y-2">
-            <p className="text-purple-400 text-lg font-semibold uppercase tracking-wider">
-              Get To Know
-            </p>
-            <h2 className="text-5xl font-bold text-white">
-              About <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Me</span>
+            {/* Floating clay accents */}
+            <motion.div
+              {...floatLoop(10, 5)}
+              className="absolute -top-6 -right-6 w-20 h-20 rounded-full"
+              style={{ background: primaryBg, boxShadow: raised(8, 16) }}
+            />
+            <motion.div
+              {...floatLoop(8, 6.5)}
+              className="absolute -bottom-5 -left-5 w-14 h-14 rounded-full"
+              style={{ background: clayBg, boxShadow: raised(6, 12) }}
+            />
+          </div>
+        </motion.div>
+
+        {/* ---------- Right: content ---------- */}
+        <motion.div {...slide(80)} className="space-y-7">
+          <div className="space-y-3">
+            <h2
+              className="text-5xl sm:text-6xl font-extrabold tracking-tight"
+              style={{ color: C.ink }}
+            >
+              About Me
             </h2>
-          </div>
-
-          {/* Description */}
-          <div className="space-y-4 text-gray-300 text-lg leading-relaxed">
-            <p>
-              Hi! I'm a passionate <span className="text-purple-400 font-semibold">Full Stack Developer</span> with 
-              expertise in building modern, scalable web applications. I specialize in creating 
-              seamless user experiences using cutting-edge technologies.
-            </p>
-            <p>
-              With a strong foundation in both <span className="text-cyan-400 font-semibold">frontend</span> and 
-              <span className="text-pink-400 font-semibold"> backend</span> development, I transform complex 
-              problems into elegant, efficient solutions. My goal is to craft digital experiences 
-              that not only look great but perform exceptionally.
-            </p>
-            <p>
-              I'm constantly learning and adapting to new technologies, ensuring that every project 
-              I work on leverages the best tools and practices available. Let's build something 
-              amazing together!
+            <p className="text-lg font-medium" style={{ color: C.darker }}>
+              Get to know who is behind the code.
             </p>
           </div>
 
-          {/* Skills Highlights */}
-          <div className="flex flex-wrap gap-3 py-2">
-            {['React', 'Node.js', 'javascript', 'MongoDB', 'Tailwind CSS', 'Firebase', 'next.js'].map((skill, index) => (
-              <span 
-                key={index}
-                className="px-4 py-2 bg-purple-500/20 border border-purple-500/50 rounded-full text-purple-300 text-sm font-medium hover:bg-purple-500/30 transition-colors duration-300"
+          <div
+            className="space-y-4 text-lg leading-relaxed max-w-xl"
+            style={{ color: C.ink, opacity: 0.78 }}
+          >
+            <p>
+              Hi! I&apos;m a passionate{" "}
+              <span className="font-bold" style={{ color: C.purple }}>
+                Full Stack Developer
+              </span>{" "}
+              with expertise in building modern, scalable web applications. I specialize in
+              creating seamless user experiences using cutting-edge technologies.
+            </p>
+            <p>
+              With a strong foundation in both{" "}
+              <span className="font-bold" style={{ color: C.purple }}>
+                frontend
+              </span>{" "}
+              and{" "}
+              <span className="font-bold" style={{ color: C.purple }}>
+                backend
+              </span>{" "}
+              development, I transform complex problems into elegant, efficient solutions. My
+              goal is to craft digital experiences that not only look great but perform
+              exceptionally.
+            </p>
+            <p>
+              I&apos;m constantly learning and adapting to new technologies, ensuring that every
+              project I work on leverages the best tools and practices available. Let&apos;s
+              build something amazing together!
+            </p>
+          </div>
+
+          {/* Skills: pressed-in tags */}
+          <div className="flex flex-wrap gap-3">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full px-4 py-2 text-sm font-semibold"
+                style={{ color: C.purple, background: wellBg, boxShadow: pressed(3, 6) }}
               >
                 {skill}
               </span>
             ))}
           </div>
 
-          {/* Buttons */}
-          <div className="flex gap-4 pt-4">
-            <a href='/resume/ohi_web_developer.pdf'
-            download
-              onClick={handleDownloadResume}
-              className="group relative flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-lg shadow-purple-500/50 hover:shadow-xl hover:shadow-purple-500/70"
+          {/* Resume buttons: realistic press */}
+          <div className="flex flex-wrap gap-4 pt-1">
+            <motion.a
+              href={RESUME}
+              download
+              initial={{ boxShadow: raised(7, 16) }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.96, y: 0, boxShadow: pressed(5, 10) }}
+              transition={spring}
+              className="flex items-center gap-2 rounded-full px-8 py-3.5 font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+              style={{ background: primaryBg }}
             >
-              <Download className="w-5 h-5 group-hover:animate-bounce" />
+              <Download className="w-5 h-5" />
               Download Resume
-            </a>
-            
-            <Link target='_blank' href='/resume/ohi_web_developer.pdf'
-              onClick={handleViewResume}
-              className="group flex items-center gap-2 border-2 border-purple-500 hover:bg-purple-500/10 text-purple-300 hover:text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:border-purple-400"
+            </motion.a>
+
+            <motion.a
+              href={RESUME}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ boxShadow: raised(7, 16) }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.96, y: 0, boxShadow: pressed(5, 10) }}
+              transition={spring}
+              className="flex items-center gap-2 rounded-full px-8 py-3.5 font-bold outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CBF]"
+              style={{ background: clayBg, color: C.purple }}
             >
-              <Eye className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
+              <Eye className="w-5 h-5" />
               View Resume
-            </Link>
+            </motion.a>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 pt-6 border-t border-purple-500/30">
-            <div className="text-center">
-              <h3 className="text-3xl font-bold text-purple-400">3+</h3>
-              <p className="text-gray-400 text-sm mt-1">Years Experience</p>
-            </div>
-            <div className="text-center">
-              <h3 className="text-3xl font-bold text-pink-400">50+</h3>
-              <p className="text-gray-400 text-sm mt-1">Projects Done</p>
-            </div>
-            <div className="text-center">
-              <h3 className="text-3xl font-bold text-cyan-400">30+</h3>
-              <p className="text-gray-400 text-sm mt-1">Happy Clients</p>
-            </div>
+          {/* Stats: raised clay tiles */}
+          <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-4 max-w-xl">
+            {stats.map((s) => (
+              <motion.div
+                key={s.label}
+                whileHover={{ y: -4 }}
+                transition={spring}
+                className="rounded-3xl px-3 py-5 text-center"
+                style={{ background: clayBg, boxShadow: raised(7, 16) }}
+              >
+                <h3 className="text-3xl font-extrabold" style={{ color: C.purple }}>
+                  {s.value}
+                </h3>
+                <p className="text-sm mt-1 font-medium" style={{ color: C.ink, opacity: 0.65 }}>
+                  {s.label}
+                </p>
+              </motion.div>
+            ))}
           </div>
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

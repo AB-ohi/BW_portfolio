@@ -25,7 +25,7 @@ const experiences = [
     companyUrl: "https://shuta.site/",
     location: "Dhaka, Bangladesh",
     type: "Full-time",
-    start: "Jan 2024",
+    start: "Feb 2024",
     end: "Present",
     points: [
       "Built responsive UIs with React and Next.js",
@@ -40,8 +40,8 @@ const experiences = [
     company: "biddrup",
     companyUrl: "https://biddrup.com",
     location: "Remote · Khulna, Bangladesh",
-    start: "Oct 2021",
-    end: "Jan 2023",
+    start: "Oct 2023",
+    end: "Jan 2024",
     summary:
       "Worked in a remote team building MERN stack applications, with ffmpeg for video processing and Socket.IO for real-time features.",
     points: [

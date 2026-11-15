@@ -139,24 +139,28 @@ export default function VisitNotifier() {
 
     sentThisLoad = true;
 
-    async function sendVisit() {
-      try {
-        const data = await collect();
+   async function sendVisit() {
+  try {
+    const data = await collect();
 
-        const response = await fetch("/api/notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        });
+    const response = await fetch("/api/notify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }).catch((err) => {
+      throw new Error(`Fetch failed: ${err.message}`);
+    });
 
-        if (!response.ok) throw new Error(`API Error: ${response.status}`);
+    // response undefined hole catch e jabe
+    if (!response) throw new Error("No response from server");
+    if (!response.ok) throw new Error(`API Error: ${response.status}`);
 
-        localStorage.setItem("lastNotified", String(Date.now()));
-      } catch (error) {
-        console.error("Visit notification failed:", error);
-        sentThisLoad = false;
-      }
-    }
+    localStorage.setItem("lastNotified", String(Date.now()));
+  } catch (error) {
+    console.error("Visit notification failed:", error);
+    sentThisLoad = false;
+  }
+}
 
     sendVisit();
   }, []);

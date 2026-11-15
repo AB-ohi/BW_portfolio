@@ -19,7 +19,7 @@ body::-webkit-scrollbar-track {
 
 /* Scrollbar Thumb */
 body::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #381B5F, #6933A8);
+  background: linear-gradient(180deg, #3b3149, #d4afff);
   border-radius: 20px;
   transition: all 0.3s ease;
 }
@@ -112,6 +112,9 @@ body:active::-webkit-scrollbar-thumb {
   --c-primary-1: #b8a9e8;
   --c-primary-2: #7c5cbf;
 
+  --c-red-1: #ff9b9b; 
+  --c-red-2: #d93f3f;
+
   /* floating bg blob color */
   --c-blob-1: #b8a9e8;
   --c-blob-2: #7c5cbf;
@@ -141,6 +144,9 @@ body:active::-webkit-scrollbar-thumb {
   --c-blob-2: #5a3fb0;
   --c-blob-3: #3a2f78;
   --c-blob-hi: #4a3d94;
+
+  --c-red-1: #e07070;
+  --c-red-2: #b03030;
 }
 
 body {

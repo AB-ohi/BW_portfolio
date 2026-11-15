@@ -2,6 +2,7 @@ export const C = {
   base: "var(--c-base)",
   lavender: "var(--c-lavender)",
   purple: "var(--c-purple)",
+  red: "var(--c-red-2)",
   ink: "var(--c-ink)",
   light: "var(--c-light)", 
   dark: "var(--c-dark)", 

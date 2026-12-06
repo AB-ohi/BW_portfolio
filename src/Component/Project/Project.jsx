@@ -45,10 +45,10 @@ const projects = [
     githubLink: "https://github.com/AB-ohi/college-client.git",
     liveLink: "https://summer-camp-school-dabec.web.app/",
     components: [
-      "https://i.ibb.co.com/prx62X5d/screencapture-summer-camp-school-dabec-web-app-login-2025-10-26-14-22-35.png",
-      "https://i.ibb.co.com/JFsH8hw1/screencapture-summer-camp-school-dabec-web-app-dashboard-manage-Users-2025-10-26-14-21-24.png",
-      "https://i.ibb.co.com/p6rK1BWf/screencapture-summer-camp-school-dabec-web-app-2025-10-26-14-20-01.png",
-      "https://i.ibb.co.com/k2rQhLdQ/screencapture-summer-camp-school-dabec-web-app-dashboard-add-Classes-2025-10-26-14-23-41.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796565600/screencapture-summer-camp-school-dabec-web-app-2026-12-06-19_48_54_nzdhgt.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796565729/screencapture-summer-camp-school-dabec-web-app-instructors-2026-12-06-20_01_48_boupsl.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796565804/screencapture-summer-camp-school-dabec-web-app-dashboard-manageUsers-2026-12-06-20_03_10_w2w3r8.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796565903/screencapture-summer-camp-school-dabec-web-app-login-2026-12-06-20_04_53_xr544p.png",
     ],
   },
   {

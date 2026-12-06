@@ -1,4 +1,3 @@
-// lib/telegram.js
 export async function sendTelegram(text) {
   const token = process.env.TG_TOKEN;
   const chatId = process.env.TG_CHAT_ID;

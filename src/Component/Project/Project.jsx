@@ -60,9 +60,10 @@ const projects = [
     githubLink: "https://github.com/AB-ohi/Toy-Marketplace-cliend.git",
     liveLink: "https://toy-marketplace-ac51d.web.app",
     components: [
-      "https://i.ibb.co.com/v4NLGFn9/screencapture-toy-marketplace-ac51d-web-app-2025-10-28-18-04-53.png",
-      "https://i.ibb.co.com/WvyR3VpP/screencapture-toy-marketplace-ac51d-web-app-login-2025-10-28-18-06-08.png",
-      "https://i.ibb.co.com/spVQqKyM/screencapture-toy-marketplace-ac51d-web-app-add-Toy-2025-10-28-18-05-26.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663809/screencapture-toy-marketplace-ac51d-web-app-2026-12-07-23_04_17_ug8ttu.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663761/screencapture-toy-marketplace-ac51d-web-app-2026-12-07-23_04_17_l7kfly.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663899/screencapture-toy-marketplace-ac51d-web-app-dashboard-add-toy-2026-12-07-23_16_41_oamrmc.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663972/screencapture-toy-marketplace-ac51d-web-app-singUp-2026-12-07-23_19_24_bhgjzu.png",
     ],
   },
   {

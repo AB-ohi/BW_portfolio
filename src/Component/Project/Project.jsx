@@ -61,7 +61,7 @@ const projects = [
     liveLink: "https://toy-marketplace-ac51d.web.app",
     components: [
       "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663809/screencapture-toy-marketplace-ac51d-web-app-2026-12-07-23_04_17_ug8ttu.png",
-      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663761/screencapture-toy-marketplace-ac51d-web-app-2026-12-07-23_04_17_l7kfly.png",
+      "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663778/screencapture-toy-marketplace-ac51d-web-app-dashboard-2026-12-07-23_15_56_f1nsms.png",
       "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663899/screencapture-toy-marketplace-ac51d-web-app-dashboard-add-toy-2026-12-07-23_16_41_oamrmc.png",
       "https://res.cloudinary.com/dykdxxnxb/image/upload/v1796663972/screencapture-toy-marketplace-ac51d-web-app-singUp-2026-12-07-23_19_24_bhgjzu.png",
     ],

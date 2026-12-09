@@ -1,7 +1,7 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import "./globals.css";
-import profilesImg from "../../public/profile_img/profilePicture.png"
+import profileImg from "../../public/profile_img/profilePicture.png";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -21,7 +21,7 @@ export const metadata = {
     siteName: "Ohi Portfolio",
     images: [
       {
-        url: profilesImg,
+        url: profileImg.src,
         width: 1200,
         height: 630,
         alt: "Ohi - Full Stack Developer",
@@ -34,7 +34,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Abu Sime Khan Ohi — Full Stack Developer",
     description: "React, Next.js, Node.js & Express.js.",
-    images: profilesImg,
+    images: [profileImg.src],
   },
 };
 

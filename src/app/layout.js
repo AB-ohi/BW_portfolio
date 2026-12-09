@@ -16,7 +16,7 @@ export const metadata = {
     "React, Next.js, Node.js & React Native developer based in Bangladesh.",
   openGraph: {
     title: "Abu Sime Khan Ohi — Full Stack Developer",
-    description: "React, Next.js, Node.js & React Native developer.",
+    description: "React, Next.js, Node.js & Express.js",
     url: "/",
     siteName: "Ohi Portfolio",
     images: ["https://ohi-khan.netlify.app/profile_img/profilePicture.png"],

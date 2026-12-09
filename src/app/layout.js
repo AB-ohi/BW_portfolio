@@ -1,13 +1,6 @@
-"use client";
-import { useState } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { ThemeProvider } from "next-themes";
-import Footer from "@/Component/Footer/footer";
+import ClientLayout from "./ClientLayout";
 import "./globals.css";
-import Navbar from "@/Component/Navbar/navbar";
-import IntroAnimation from "@/Component/IntroAnimation/IntroAnimation";
-import FloatingBackground from "@/Component/FloatingBackground/FloatingBackground";
-import VisitNotifier from "@/Component/VisitNotifier/VisitNotifier";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -15,11 +8,37 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-export default function RootLayout({ children }) {
-  const [showIntro, setShowIntro] = useState(true);
+export const metadata = {
+  metadataBase: new URL("https://tomar-domain.com"),
+  title: "Abu Sime Khan Ohi — Full Stack Developer",
+  description:
+    "React, Next.js, Node.js & React Native developer based in Bangladesh.",
+  openGraph: {
+    title: "Abu Sime Khan Ohi — Full Stack Developer",
+    description: "React, Next.js, Node.js & React Native developer.",
+    url: "/",
+    siteName: "Ohi Portfolio",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ohi - Full Stack Developer",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Abu Sime Khan Ohi — Full Stack Developer",
+    description: "React, Next.js, Node.js & React Native developer.",
+    images: ["/og-image.jpg"],
+  },
+};
 
+export default function RootLayout({ children }) {
   return (
-    // suppressHydrationWarning: next-themes <html> e data-theme set kore, tai dorkar
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${jakarta.variable} antialiased`}
@@ -27,30 +46,7 @@ export default function RootLayout({ children }) {
           fontFamily: "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif",
         }}
       >
-         <VisitNotifier />
-        {/* defaultTheme="light": prothom visit e Light.
-            enableSystem: "system" option e device er setting follow kore.
-            Choice localStorage e save hoy. */}
-        <ThemeProvider
-          attribute="data-theme"
-          defaultTheme="light"
-          enableSystem
-          themes={["light", "dark"]}
-        >
-          <FloatingBackground />
-
-          {showIntro && <IntroAnimation onComplete={() => setShowIntro(false)} />}
-
-          <div
-            className={`relative z-10 ${
-              showIntro ? "opacity-0" : "opacity-100 transition-opacity duration-500"
-            }`}
-          >
-            <Navbar /> 
-            {children}
-            <Footer />
-          </div>
-        </ThemeProvider>
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

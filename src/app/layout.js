@@ -9,7 +9,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://tomar-domain.com"),
+  metadataBase: new URL("https://ohi-khan.netlify.app/"),
   title: "Abu Sime Khan Ohi — Full Stack Developer",
   description:
     "React, Next.js, Node.js & React Native developer based in Bangladesh.",
@@ -20,7 +20,7 @@ export const metadata = {
     siteName: "Ohi Portfolio",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/profile_img/profilePicture.png",
         width: 1200,
         height: 630,
         alt: "Ohi - Full Stack Developer",
@@ -33,7 +33,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Abu Sime Khan Ohi — Full Stack Developer",
     description: "React, Next.js, Node.js & React Native developer.",
-    images: ["/og-image.jpg"],
+    images: ["/profile_img/profilePicture.png"],
   },
 };
 

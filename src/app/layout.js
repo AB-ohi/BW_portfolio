@@ -19,14 +19,7 @@ export const metadata = {
     description: "React, Next.js, Node.js & React Native developer.",
     url: "/",
     siteName: "Ohi Portfolio",
-    images: [
-      {
-        url: profileImg.src,
-        width: 1200,
-        height: 630,
-        alt: "Ohi - Full Stack Developer",
-      },
-    ],
+    images: ["https://ohi-khan.netlify.app/profile_img/profilePicture.png"],
     locale: "en_US",
     type: "website",
   },
@@ -34,7 +27,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Abu Sime Khan Ohi — Full Stack Developer",
     description: "React, Next.js, Node.js & Express.js.",
-    images: [profileImg.src],
+    images: ["https://ohi-khan.netlify.app/profile_img/profilePicture.png"],
   },
 };
 

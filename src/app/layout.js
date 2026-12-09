@@ -1,7 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import "./globals.css";
-import profileImg from "../../public/profile_img/profilePicture.png";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -13,7 +12,7 @@ export const metadata = {
   metadataBase: new URL("https://ohi-khan.netlify.app/"),
   title: "Abu Sime Khan Ohi — Full Stack Developer",
   description:
-    "React, Next.js, Node.js & React Native developer based in Bangladesh.",
+    "React, Next.js, Node.js & Express.js developer based in Bangladesh.",
   openGraph: {
     title: "Abu Sime Khan Ohi — Full Stack Developer",
     description: "React, Next.js, Node.js & Express.js",

@@ -16,6 +16,8 @@ import {
 
 import certificate from "../../../public/certificate/certificate.jpg";
 import py from "../../../public/certificate/py.jpg";
+import Devops from "../../../public/certificate/DevOps.jpg";
+import LLM from "../../../public/certificate/IntroductionToLLM.jpg";
 
 const certificates = [
   {
@@ -31,6 +33,20 @@ const certificates = [
     date: "2026",
     pdf: "/certificate/py.pdf",
     image: py,
+  },
+  {
+    title: "Introduction to DevOps and DevSecOps",
+    issuer: "Simplilearn",
+    date: "2026",
+    pdf: "/certificate/DevOps.pdf",
+    image: Devops,
+  },
+  {
+    title: "Introduction to Large Language Models",
+    issuer: "Simplilearn",
+    date: "2026",
+    pdf: "/certificate/IntroductionToLLM.pdf",
+    image: LLM,
   },
 ];
 

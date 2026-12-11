@@ -13,7 +13,7 @@ import {
   fontFamily,
 } from "@/lib/clay";
 
-const RESUME = "/resume/ohi_web_developer.pdf";
+const RESUME = "/resume/Ohi_(full-stack developer).pdf";
 
 const skills = ["React", "Node.js", "JavaScript", "MongoDB", "Tailwind CSS", "Firebase", "Next.js"];
 
